@@ -1,0 +1,54 @@
+### Health check
+GET http://localhost:8080/health
+X-API-KEY: Luffy
+
+###
+
+### ГЕТ всех юзеров
+GET http://localhost:8080/users
+X-API-KEY: Luffy
+
+###
+
+### Создаем юзера
+POST http://localhost:8080/users
+Content-Type: application/json
+X-API-KEY: Luffy
+
+{
+  "name": "NAZARBAYEV"
+}
+
+###
+
+### ГЕТ по айди
+GET http://localhost:8080/users/1
+X-API-KEY: Luffy
+
+###
+
+### ОБНОВА юзераа!!
+PUT http://localhost:8080/users/1
+Content-Type: application/json
+X-API-KEY: Luffy
+
+{
+  "name": "USERsuperpuperv2"
+}
+
+###
+
+### Удаление юзера(  CТУДЕНТ ОТЧИСЛЕН  )
+DELETE http://localhost:8080/users/1
+X-API-KEY: Luffy
+
+###
+
+### ну чисто так ласт проверочка
+GET http://localhost:8080/users
+X-API-KEY: Luffy
+
+###
+### проверка хедера на авторизацию
+GET http://localhost:8080/users
+X-API-KEY: Zoro
