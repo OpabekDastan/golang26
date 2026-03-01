@@ -1,12 +1,13 @@
 package app
 
 import (
-	"github.com/gin-gonic/gin"
-	"github.com/jmoiron/sqlx"
 	"net/http"
 	"practice3/internal/repository/_postgres/users"
 	"practice3/internal/usecase"
 	"strconv"
+
+	"github.com/gin-gonic/gin"
+	"github.com/jmoiron/sqlx"
 )
 
 func StartHTTP(db *sqlx.DB) {
@@ -14,6 +15,9 @@ func StartHTTP(db *sqlx.DB) {
 	r.Use(func(c *gin.Context) {
 		println("Request:", c.Request.Method, c.Request.URL.Path)
 		c.Next()
+	})
+	r.GET("/health", func(c *gin.Context) {
+		c.JSON(http.StatusOK, gin.H{"status": "ok"})
 	})
 	r.Use(func(c *gin.Context) {
 		key := c.GetHeader("X-API-KEY")

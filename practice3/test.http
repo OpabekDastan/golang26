@@ -1,54 +1,67 @@
-### Health check
+### 0) Health check (API alive)
 GET http://localhost:8080/health
 X-API-KEY: Luffy
 
 ###
 
-### ГЕТ всех юзеров
+### 1) GET all users (before)
 GET http://localhost:8080/users
 X-API-KEY: Luffy
 
 ###
 
-### Создаем юзера
+### 2) CREATE user
 POST http://localhost:8080/users
 Content-Type: application/json
 X-API-KEY: Luffy
 
 {
-  "name": "NAZARBAYEV"
+  "name": "PERSIST_CHECK"
 }
 
 ###
 
-### ГЕТ по айди
-GET http://localhost:8080/users/1
-X-API-KEY: Luffy
-
-###
-
-### ОБНОВА юзераа!!
-PUT http://localhost:8080/users/1
-Content-Type: application/json
-X-API-KEY: Luffy
-
-{
-  "name": "USERsuperpuperv2"
-}
-
-###
-
-### Удаление юзера(  CТУДЕНТ ОТЧИСЛЕН  )
-DELETE http://localhost:8080/users/1
-X-API-KEY: Luffy
-
-###
-
-### ну чисто так ласт проверочка
+### 3) GET all users
 GET http://localhost:8080/users
 X-API-KEY: Luffy
 
 ###
-### проверка хедера на авторизацию
+
+### 4) GET by id
+GET http://localhost:8080/users/2
+X-API-KEY: Luffy
+
+###
+
+### 5) UPDATE user
+PUT http://localhost:8080/users/2
+Content-Type: application/json
+X-API-KEY: Luffy
+
+{
+  "name": "UPDATED_USER"
+}
+
+###
+
+### 6) GET by id
+GET http://localhost:8080/users/2
+X-API-KEY: Luffy
+
+###
+
+### 7) DELETE user
+DELETE http://localhost:8080/users/2
+X-API-KEY: Luffy
+
+###
+
+### 8) GET all users
+GET http://localhost:8080/users
+X-API-KEY: Luffy
+
+###
+
+### 9) Auth header check
 GET http://localhost:8080/users
 X-API-KEY: Zoro
