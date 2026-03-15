@@ -1,0 +1,31 @@
+### 1. GET USERS (basic request)
+
+GET http://localhost:8080/users
+
+### 2. PAGINATION (limit & offset)
+
+GET http://localhost:8080/users?limit=5&offset=0
+
+### 3. PAGINATION second page
+
+GET http://localhost:8080/users?limit=5&offset=5
+
+### 4. ORDER BY name
+
+GET http://localhost:8080/users?order_by=name
+
+### 5. FILTER by name
+
+GET http://localhost:8080/users?name=Орынбасар
+
+### 6. FILTER by email
+
+GET http://localhost:8080/users?email=mail.com
+
+### 7. FILTER + PAGINATION + ORDER
+
+GET http://localhost:8080/users?name=О&limit=5&offset=0&order_by=name
+
+### 8. COMMON FRIENDS
+
+GET http://localhost:8080/common-friends?user1=1&user2=2
