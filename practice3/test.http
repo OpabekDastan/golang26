@@ -65,3 +65,13 @@ X-API-KEY: Luffy
 ### 9) Auth header check
 GET http://localhost:8080/users
 X-API-KEY: Zoro
+
+####
+### 2) CREATE user
+POST http://localhost:8080/users
+Content-Type: application/json
+X-API-KEY: Luffy
+
+{
+  "name": "PERSIST_FINAL"
+}

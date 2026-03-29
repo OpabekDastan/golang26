@@ -1,0 +1,9 @@
+go run -race ./task1_syncmap
+go run -race ./task1_rwmutex
+go run ./task2_bad
+go run ./task2_bad
+go run ./task2_bad
+go run -race ./task2_bad
+go run -race ./task2_mutex
+go run -race ./task2_atomic
+go run -race ./task3_fanin
