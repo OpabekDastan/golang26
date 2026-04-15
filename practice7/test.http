@@ -1,0 +1,87 @@
+### Регаем первого юзера
+POST http://localhost:8090/users/
+Content-Type: application/json
+
+{
+  "username": "userA",
+  "email": "userA@mail.com",
+  "password": "password123",
+  "role": "user"
+}
+
+### Регаем второго (для теста)
+POST http://localhost:8090/users/
+Content-Type: application/json
+
+{
+  "username": "userB",
+  "email": "userB@mail.com",
+  "password": "password123",
+  "role": "user"
+}
+
+### Создаем учетку админа
+POST http://localhost:8090/users/
+Content-Type: application/json
+
+{
+  "username": "adminUser",
+  "email": "admin@mail.com",
+  "password": "password123",
+  "role": "admin"
+}
+
+### Получаем токен юзера А
+POST http://localhost:8090/users/login
+Content-Type: application/json
+
+{
+  "username": "userA",
+  "password": "password123"
+}
+
+### Токен юзера В
+POST http://localhost:8090/users/login
+Content-Type: application/json
+
+{
+  "username": "userB",
+  "password": "password123"
+}
+
+### Токен админа
+POST http://localhost:8090/users/login
+Content-Type: application/json
+
+{
+  "username": "adminUser",
+  "password": "password123"
+}
+
+### --- Тестим ручку профиля ---
+
+### Инфа по юзеру А
+GET http://localhost:8090/users/me
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE3NzYwOTE0MTYsInJvbGUiOiJ1c2VyIiwidXNlcl9pZCI6Ijg0Zjg0M2M3LTk3ZjEtNGUyMS1iYzdmLTQwYjViYWZjMTU3NCJ9.F2zIDfN66JlcEpbzl_CLPoKsclBhT22MaXO7CQQY_s0
+
+### Инфа по юзеру В
+GET http://localhost:8090/users/me
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE3NzYwOTE0NTAsInJvbGUiOiJ1c2VyIiwidXNlcl9pZCI6IjYxMzgxYWNjLTgwYjQtNDc1ZC1hZmZlLWZlMTI0NDE2ZGYwMCJ9.4vCLKtw5i0axjVWQPegYWyHss4b85Cvl5rNtk4WXgls
+
+### --- Проверка прав (Role Middleware) ---
+
+### Обычный юзер пытается повысить права (ждем 403 ошибку)
+PATCH http://localhost:8090/users/promote/61381acc-80b4-475d-affe-fe124416df00
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE3NzYwOTE0MTYsInJvbGUiOiJ1c2VyIiwidXNlcl9pZCI6Ijg0Zjg0M2M3LTk3ZjEtNGUyMS1iYzdmLTQwYjViYWZjMTU3NCJ9.F2zIDfN66JlcEpbzl_CLPoKsclBhT22MaXO7CQQY_s0
+
+### Админ повышает юзера (должно быть 200 OK)
+PATCH http://localhost:8090/users/promote/61381acc-80b4-475d-affe-fe124416df00
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE3NzYwOTE1NDIsInJvbGUiOiJhZG1pbiIsInVzZXJfaWQiOiI0NTNhYmQwMi0zY2VkLTQyMjItYmMxMS02MzVlMjVhOWQxMTMifQ.rCUhqIozdYnnfXBf1VV1oAT59RoN-EmSgBbUO-h7hM4
+
+### --- Тест Rate Limiter ---
+
+### Спамим запросами (быстро тыкаем), пока не отвалится с 429
+GET http://localhost:8090/users/me
+Authorization: Bearer
+
+
